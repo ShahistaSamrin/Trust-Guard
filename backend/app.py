@@ -789,21 +789,22 @@ def method_not_allowed(error):
 # ============================================================
 # RUN FLASK
 # ============================================================
-
 if __name__ == "__main__":
+    import os
+
+    port = int(os.environ.get("PORT", 5000))
 
     print("")
     print("========================================")
-    print("        TRUST GUARD SERVER")
+    print("          TRUST GUARD SERVER")
     print("========================================")
-    print("Frontend: http://localhost:5173")
-    print("Backend:  http://127.0.0.1:5000")
-    print("API:      http://127.0.0.1:5000/api/scan")
+    print(f"Backend:  http://127.0.0.1:{port}")
+    print(f"API:      http://127.0.0.1:{port}/api/scan")
     print("========================================")
     print("")
 
     app.run(
-        host="127.0.0.1",
-        port=5000,
-        debug=True
+        host="0.0.0.0",
+        port=port,
+        debug=False
     )
